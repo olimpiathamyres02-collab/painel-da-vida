@@ -1,0 +1,22 @@
+<header class="top">
+  <div class="toprow">
+    <div class="brand"><b><i style="font-weight:500">Olimpia Thamyres</i></b><span id="saud"></span></div>
+    <div class="datenav"><button type="button" id="dPrev" aria-label="Dia anterior"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button><span id="dLabel" role="button" tabindex="0" title="Voltar para hoje"></span><button type="button" id="dNext" aria-label="Próximo dia"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button></div>
+    <button class="icbtn" type="button" id="cfgBtn" aria-label="Metas e ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
+  </div>
+</header>
+<span class="chip-save" id="chip">salvo</span>
+
+<main class="wrap">
+  <section class="view" id="v-hoje"></section>
+  <section class="view" id="v-trabalho"></section>
+  <section class="view" id="v-saude"></section>
+  <section class="view" id="v-carreira"></section>
+  <section class="view" id="v-financas"></section>
+  <section class="view" id="v-progresso"></section>
+</main>
+
+<nav class="nav" aria-label="Seções"><div id="nav"></div></nav>
+<div class="sheet" id="sheet" hidden><div class="in" role="dialog" aria-modal="true" aria-labelledby="cfgTit"><div class="ch"><h2 id="cfgTit" style="font-family:var(--display);font-size:1.3rem">Metas e ajustes</h2><button class="btn ghost sm" type="button" id="cfgFechar">Fechar</button></div><div id="cfgBox"></div><div class="row" style="margin-top:16px;justify-content:space-between"><span class="muted">Tema</span><div class="pills" id="temaBox"></div></div></div></div>
+<div class="timer" id="timer" hidden><span>Descanso</span><b id="timerV">0:00</b><button type="button" id="timerX">pular</button></div>
+<div class="toast" id="toast" role="status"></div>
