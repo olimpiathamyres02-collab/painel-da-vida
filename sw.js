@@ -1,5 +1,5 @@
 /* Guarda o app no aparelho para abrir na hora; os dados vão e vêm pelo GitHub e nunca ficam neste cache. */
-const VERSAO='painel-v2';
+const VERSAO='painel-v3';
 const BASE=['./','index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSAO).then(c=>c.addAll(BASE)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==VERSAO&&k!=='fontes').map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
