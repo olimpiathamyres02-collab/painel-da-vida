@@ -337,7 +337,6 @@ details.fold[open] summary{margin-bottom:12px}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 /* planner, hábitos e metas da Hoje */
-.grid2.topo{align-items:start}
 .plh{align-items:center}
 .plh .seg button{padding:5px 12px;min-height:34px;font-size:.78rem}
 .plnav{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
@@ -380,19 +379,29 @@ input[type=text].foco{margin-bottom:12px;background:var(--surface2);border-color
 .hc.on i{background:var(--c);color:var(--surface)}
 .hc:disabled{opacity:.45;cursor:default}
 .hm{font-size:.74rem;font-weight:600;color:var(--ink2);text-align:right;font-variant-numeric:tabular-nums}
-.mga{display:flex;align-items:center;gap:8px;width:100%;min-height:40px;margin-top:4px;text-align:left;font-size:.84rem;font-weight:700}
-.mga i{width:9px;height:9px;border-radius:50%;background:var(--c)}
-.mga span{flex:1}
-.mga small{font-size:.74rem;font-weight:600;color:var(--ink3);font-variant-numeric:tabular-nums}
-.mga em{font-style:normal;color:var(--ink3);width:14px;text-align:center}
-.mm{display:flex;align-items:center;gap:10px;padding:7px 0}
-.mm .mb{flex:1;display:flex;flex-direction:column;gap:5px}
-.mm .mt{text-align:left;font-size:.88rem;line-height:1.35;padding:3px 0}
-.mm.done .mt{color:var(--ink3);text-decoration:line-through}
-.mm .meter{height:6px}
-.mm small{font-size:.72rem;color:var(--ink3);font-variant-numeric:tabular-nums}
-.pm{display:flex;gap:5px}
-.pm button{width:36px;height:36px;border-radius:10px;background:var(--surface2);font-size:1.05rem}
+.ring .rt svg{transform:none}
+.pnm{text-align:center}
+.pnm b{display:block}
+.pnm small{font-size:.74rem;color:var(--ink3)}
+.mar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:14px}
+.mar button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 0 12px;border-radius:14px 14px 0 0}
+.mar button.on{background:color-mix(in srgb,var(--c) 11%,var(--surface))}
+.mar i,.mk i{color:var(--c);font-style:normal;display:block}
+.mar span{font-size:.68rem;font-weight:600;color:var(--ink2);white-space:nowrap}
+.mar button.on span{color:var(--ink)}
+.mar small{font-size:.68rem;color:var(--ink3);font-variant-numeric:tabular-nums}
+.mbox{background:color-mix(in srgb,var(--c) 11%,var(--surface));border-radius:14px;padding:14px}
+.mtt{font-family:var(--display);font-weight:600;font-size:1.1rem;margin-bottom:8px}
+.mm{display:flex;align-items:center;gap:12px;background:var(--surface);border-radius:12px;padding:9px 12px;margin-bottom:8px}
+.mk{border-radius:50%;flex-shrink:0}
+.mk .mais{font-size:1.35rem;line-height:1}
+.mk.ok .ring{background:var(--c);border-radius:50%}
+.mk.ok i{color:var(--surface)}
+.mm .mt{flex:1;text-align:left;font-size:.92rem;font-weight:500;line-height:1.35;min-height:44px;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.mm small{font-size:.78rem;font-weight:400;color:var(--ink2);font-variant-numeric:tabular-nums}
+.mm.done .mt span{color:var(--ink3);text-decoration:line-through}
+.mbox .edt{background:var(--surface)}
+@media (min-width:700px){.mar span{font-size:.78rem}}
 </style></head><body>
 <header class="top">
   <div class="toprow">
@@ -659,7 +668,7 @@ function stepper(id,valTxt,menos,mais){
 const TABS=[['hoje','Hoje','sun'],['trabalho','Trabalho','case'],['saude','Saúde','pulse'],['carreira','Carreira','cap'],['financas','Finanças','wallet'],['progresso','Progresso','chart']];
 const ALIAS={treinos:'saude',dieta:'saude',sono:'saude',mente:'hoje',leitura:'carreira',config:'hoje'};
 let aba='hoje';
-let sub=Object.assign({trab:'demandas',saude:'treino',carr:'mba',cal:'semana',metas:'mes'},lsGet('sub')||{});
+let sub=Object.assign({trab:'demandas',saude:'treino',carr:'mba',cal:'semana',metas:'mes',metaArea:'saude'},lsGet('sub')||{});
 TABS.forEach(([id,n,ic])=>ap($('#nav'),h('button',{type:'button','data-t':id,html:I(ic)+`<span>${n}</span>`,onclick:()=>{abre(id);window.scrollTo({top:0});}})));
 function abre(id){id=ALIAS[id]||id;if(!TABS.some(t=>t[0]===id))id='hoje';aba=id;if(id!=='hoje'&&SEL>TODAY)SEL=TODAY;lsSet('aba',id);
   document.querySelectorAll('.nav button').forEach(b=>{const on=b.dataset.t===id;b.classList.toggle('on',on);b.setAttribute('aria-current',on?'page':'false');});
@@ -750,7 +759,7 @@ function renderHabitos(){
 }
 
 /* metas: cada uma é um registro próprio em plano.json (repositório privado) */
-let metaPer={},metaEdit=null;const metaAberta={};
+let metaPer={},metaEdit=null;
 const triDe=k=>k.slice(0,4)+'-T'+Math.ceil(+k.slice(5,7)/3);
 function perAtual(esc){const k=TODAY<'2027-01-01'?'2027-01-01':TODAY;return esc==='mes'?k.slice(0,7):esc==='tri'?triDe(k):k.slice(0,4);}
 function perSoma(esc,p,n){const y=+p.slice(0,4);if(esc==='ano')return String(y+n);if(esc==='tri'){const t=y*4+(+p.slice(6))-1+n;return Math.floor(t/4)+'-T'+(t%4+1);}const t=y*12+(+p.slice(5))-1+n;return Math.floor(t/12)+'-'+pad(t%12+1);}
@@ -766,35 +775,43 @@ function metaVal(m){
 function metaPct(m){const v=metaVal(m);if(v==null)return 0;const p=m.auto==='peso'?(m.base-v)/(m.base-m.alvo):v/(m.alvo||1);return Math.max(0,Math.min(100,p*100));}
 const metaOk=m=>metaPct(m)>=100;
 function metaTxt(m){const v=metaVal(m),f=x=>x==null?'–':x.toLocaleString('pt-BR',{maximumFractionDigits:1});return m.un==='R$'?`${brl(v)} de ${brl(m.alvo)}`:m.auto==='peso'?`${f(v)} kg · meta ${f(m.alvo)} kg`:`${f(v)} de ${f(m.alvo)} ${m.un||''}`.trim();}
-function formMeta(id,m,esc,per){
-  const nova=!m;m=m||{area:'prof',texto:'',alvo:1,un:'',esc,per};
-  const tx=h('input',{type:'text',id:'metaTx',value:m.texto,placeholder:'Escreva a meta',maxLength:140,'aria-label':'Meta'}),ar=h('select',{'aria-label':'Área'},opArea()),al=h('input',{type:'number',min:0,step:'any',value:m.alvo,'aria-label':'Quantidade a alcançar'}),un=h('input',{type:'text',value:m.un||'',placeholder:'livros, dias, R$','aria-label':'Unidade'});ar.value=m.area;
-  return h('div',{class:'edt'},tx,h('div',{class:'edg'},h('div',null,h('label',{class:'lb'},'Área'),ar),h('div',null,h('label',{class:'lb'},'Quantidade'),al),h('div',null,h('label',{class:'lb'},'Unidade'),un)),
+function formMeta(id,m,esc,per,area){
+  const nova=!m;m=m||{area:area||'prof',texto:'',alvo:1,un:'',esc,per};
+  const tx=h('input',{type:'text',id:'metaTx',value:m.texto,placeholder:'Escreva a meta',maxLength:140,'aria-label':'Meta'}),ar=h('select',{'aria-label':'Área'},opArea()),al=h('input',{type:'number',min:0,step:'any',value:m.alvo,'aria-label':'Quantidade a alcançar'}),un=h('input',{type:'text',value:m.un||'',placeholder:'livros, dias, R$','aria-label':'Unidade'}),fe=h('input',{type:'number',min:0,step:'any',value:m.feito||0,'aria-label':'Quanto já fiz'});ar.value=m.area;
+  return h('div',{class:'edt'},tx,h('div',{class:'edg'},h('div',null,h('label',{class:'lb'},'Área'),ar),h('div',null,h('label',{class:'lb'},'Quantidade'),al),h('div',null,h('label',{class:'lb'},'Unidade'),un),nova||m.auto?null:h('div',null,h('label',{class:'lb'},'Já fiz'),fe)),
     h('div',{class:'note',style:'margin:0'},m.auto?'O andamento desta meta vem dos seus registros no painel.':'Quantidade 1 vira uma meta de marcar como feita.'),
     h('div',{class:'row'},h('button',{type:'button',class:'btn sm',onclick:()=>{const t=tx.value.trim();if(!t){toast('Escreva a meta.');return;}const i=id||'m_'+uid();
-        plano[i]=Object.assign({},m,{texto:t,area:ar.value,alvo:parseFloat(al.value)>0?parseFloat(al.value):1,un:un.value.trim()});if(nova)plano[i].ord=Date.now();metaEdit=null;salvarPlano(i);}},'Salvar'),
+        plano[i]=Object.assign({},m,{texto:t,area:ar.value,alvo:parseFloat(al.value)>0?parseFloat(al.value):1,un:un.value.trim()});if(!nova&&!m.auto)plano[i].feito=Math.max(0,parseFloat(fe.value)||0);if(nova)plano[i].ord=Date.now();metaEdit=null;salvarPlano(i);}},'Salvar'),
       h('button',{type:'button',class:'btn sm ghost',onclick:()=>{metaEdit=null;render();}},'Cancelar'),
       nova?null:h('button',{type:'button',class:'btn sm ghost',onclick:()=>{m.del=true;metaEdit=null;salvarPlano(id);toast('Meta excluída');}},'Excluir')));
 }
+const AREA_IC={prof:'case',saude:'pulse',pessoal:'sun',rel:'heart',fin:'wallet'};
+const AREA_CURTO={prof:'Profissional',saude:'Saúde',pessoal:'Pessoal',rel:'Relações',fin:'Finanças'};
+const autoIc=m=>m.auto==='reserva'?'wallet':m.auto==='peso'?'pulse':(HABITOS.find(x=>x.id===m.auto)||{ic:'check'}).ic;
+const autoOnde=m=>m.auto==='reserva'?'quando você atualiza a reserva em Finanças':m.auto==='peso'?'quando você registra o peso em Saúde':`quando você marca ${(HABITOS.find(x=>x.id===m.auto)||{curto:''}).curto} nos hábitos`;
+function anel(pct,cor,size,stroke,miolo){const w=ring(pct,{size,stroke,color:pct?cor:'transparent',track:`color-mix(in srgb,${cor} 20%,var(--surface))`,label:''});w.querySelector('.rt').replaceChildren(miolo);return w;}
 function renderMetas(){
   const esc=sub.metas,p=metaPer[esc]||perAtual(esc),ms=metasDe(esc,p),ok=ms.filter(x=>metaOk(x.m)).length;
+  const de=id=>ms.filter(x=>x.m.area===id),sel=areaDe(sub.metaArea)?sub.metaArea:'prof',[,an,c]=areaDe(sel),xs=de(sel);
+  const muda=n=>{metaPer[esc]=perSoma(esc,p,n);metaEdit=null;render();};
   const card=h('div',{class:'card'},h('div',{class:'ch plh'},h('h2',null,'Minhas metas'),seg('metas',[['mes','Mês'],['tri','Trimestre'],['ano','Ano']])),
-    h('div',{class:'plnav'},h('button',{type:'button','aria-label':'Período anterior',onclick:()=>{metaPer[esc]=perSoma(esc,p,-1);metaEdit=null;render();}},'‹'),h('b',null,perNome(esc,p)),h('button',{type:'button','aria-label':'Próximo período',onclick:()=>{metaPer[esc]=perSoma(esc,p,1);metaEdit=null;render();}},'›')));
-  if(ms.length)ap(card,h('div',{class:'mrow',style:'margin-top:0'},h('span',null,'Alcançadas'),h('b',null,`${ok} de ${ms.length}`)),h('div',{class:'meter',style:'--c:var(--good)'},h('b',{style:`width:${ok/ms.length*100}%`})));
-  else ap(card,h('div',{class:'empty'},Object.keys(plano).length?'Nenhuma meta neste período ainda. Escolha poucas, uma ou duas por área.':'Suas metas aparecem aqui depois da sincronização. Se não aparecerem, confira a chave em Metas e ajustes.'));
-  AREAS.forEach(([aid,an,c])=>{const xs=ms.filter(x=>x.m.area===aid);if(!xs.length)return;const ch=esc+aid,ab=metaAberta[ch]!=null?metaAberta[ch]:esc!=='ano';
-    ap(card,h('button',{type:'button',class:'mga',style:`--c:${c}`,'aria-expanded':String(ab),onclick:()=>{metaAberta[ch]=!ab;render();}},h('i'),h('span',null,an),h('small',null,`${xs.filter(x=>metaOk(x.m)).length}/${xs.length}`),h('em',null,ab?'–':'+')));
-    if(ab)xs.forEach(({id,m})=>{
-      if(metaEdit===id){ap(card,formMeta(id,m));return;}
-      const feita=metaOk(m),marca=!m.auto&&m.alvo===1,passo=m.passo||1;
-      const nome=h('button',{type:'button',class:'mt',title:'Editar meta',onclick:()=>{metaEdit=id;render();focusLater('metaTx');}},m.texto);
-      const set=v=>{m.feito=Math.max(0,v);salvarPlano(id);if(metaOk(m)&&!feita)toast('Meta alcançada!');};
-      ap(card,h('div',{class:'mm'+(feita?' done':''),style:`--c:${c}`},
-        marca?h('button',{type:'button',class:'chk','aria-pressed':String(feita),'aria-label':'Marcar como feita: '+m.texto,html:`<svg viewBox="0 0 24 24" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">${ICONS.check}</svg>`,onclick:()=>set(feita?0:1)}):null,
-        h('div',{class:'mb'},nome,marca?null:h('div',{class:'meter'},h('b',{style:`width:${metaPct(m)}%`})),marca?null:h('small',null,metaTxt(m)+(m.auto?' · automático':''))),
-        marca||m.auto?null:h('div',{class:'pm'},h('button',{type:'button','aria-label':'Diminuir: '+m.texto,onclick:()=>set((m.feito||0)-passo)},'−'),h('button',{type:'button','aria-label':'Aumentar: '+m.texto,onclick:()=>set((m.feito||0)+passo)},'+'))));});});
-  ap(card,metaEdit==='nova'?formMeta(null,null,esc,p):h('button',{type:'button',class:'link',style:'margin-top:8px',onclick:()=>{metaEdit='nova';render();focusLater('metaTx');}},'Adicionar meta'));
-  return card;
+    h('div',{class:'plnav'},h('button',{type:'button','aria-label':'Período anterior',onclick:()=>muda(-1)},'‹'),h('div',{class:'pnm'},h('b',null,perNome(esc,p)),h('small',null,ms.length?`${ok} de ${ms.length} alcançadas`:'nenhuma meta ainda')),h('button',{type:'button','aria-label':'Próximo período',onclick:()=>muda(1)},'›')));
+  // visão geral: um anel por área; tocar escolhe a área
+  ap(card,h('div',{class:'mar',role:'tablist','aria-label':'Áreas'},AREAS.map(([id,n,cor])=>{const g=de(id),f=g.filter(x=>metaOk(x.m)).length,pc=g.length?g.reduce((s,x)=>s+metaPct(x.m),0)/g.length:0;
+    return h('button',{type:'button',role:'tab',class:id===sel?'on':'',style:`--c:${cor}`,'aria-selected':String(id===sel),'aria-label':`${n}: ${f} de ${g.length} metas alcançadas`,onclick:()=>{sub.metaArea=id;lsSet('sub',sub);metaEdit=null;render();}},
+      anel(pc,cor,46,5,h('i',{html:I(AREA_IC[id],18)})),h('span',null,AREA_CURTO[id]),h('small',null,g.length?`${f}/${g.length}`:'–'));})));
+  const box=h('div',{class:'mbox',style:`--c:${c}`},h('div',{class:'mtt'},an));
+  if(!xs.length&&metaEdit!=='nova')ap(box,h('div',{class:'empty'},Object.keys(plano).length?'Nenhuma meta desta área neste período.':'Suas metas aparecem aqui depois da sincronização. Se não aparecerem, confira a chave em Metas e ajustes.'));
+  xs.forEach(({id,m})=>{
+    if(metaEdit===id){ap(box,formMeta(id,m));return;}
+    const feita=metaOk(m),marca=!m.auto&&m.alvo===1,passo=m.passo||1;
+    const toca=()=>{if(m.auto){toast('Avança sozinha '+autoOnde(m)+'.');return;}
+      m.feito=feita?Math.max(0,m.alvo-passo):Math.min(m.alvo,(m.feito||0)+passo);salvarPlano(id);toast(metaOk(m)?'Meta alcançada!':marca?'Meta reaberta':metaTxt(m));};
+    ap(box,h('div',{class:'mm'+(feita?' done':'')},
+      h('button',{type:'button',class:'mk'+(feita?' ok':''),'aria-label':`${m.auto?'Automática':marca?'Marcar como feita':'Somar'}: ${m.texto}`,onclick:toca},anel(metaPct(m),c,44,4,h('i',feita?{html:I('check',18)}:m.auto?{html:I(autoIc(m),17)}:marca?null:{class:'mais'},feita||m.auto||marca?null:'+'))),
+      h('button',{type:'button',class:'mt',title:'Editar meta',onclick:()=>{metaEdit=id;render();focusLater('metaTx');}},h('span',null,m.texto),marca?null:h('small',null,metaTxt(m)))));});
+  ap(box,metaEdit==='nova'?formMeta(null,null,esc,p,sel):h('button',{type:'button',class:'link',onclick:()=>{metaEdit='nova';render();focusLater('metaTx');}},'Adicionar meta'));
+  return ap(card,box);
 }
 
 function renderHoje(v){
@@ -807,7 +824,7 @@ function renderHoje(v){
       h('div',{class:'sub'},SEL===TODAY?`${cap1(SEM[d.getDay()])}, ${d.getDate()} de ${MES[d.getMonth()]}`:fut?'Planejando um dia que vem':'Registrando um dia anterior'),
       h('div',{class:'stats'},h('div',null,h('b',null,`${feitas}/${tar.length}`),'tarefas'),fut?null:h('div',null,h('b',null,`${rit}/6`),'hábitos'),mm.length?h('div',null,h('b',null,`${mm.filter(x=>metaOk(x.m)).length}/${mm.length}`),'metas de '+MES[+pm.slice(5)-1]):null)),
     fut?null:ring(pct,{size:96,stroke:9,color:'var(--heroInk)',track:'rgba(255,255,255,.14)',sub:'do dia'})));
-  ap(v,renderPlanner(),h('div',{class:'grid2 topo'},renderHabitos(),renderMetas()));
+  ap(v,renderPlanner(),renderHabitos(),renderMetas());
   if(fut)return;
   // como você está
   ap(v,h('div',{class:'card'},h('div',{class:'ch'},h('h2',null,'Como você está'),h('span',null,'1 a 5')),

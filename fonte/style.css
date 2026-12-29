@@ -319,7 +319,6 @@ details.fold[open] summary{margin-bottom:12px}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 /* planner, hábitos e metas da Hoje */
-.grid2.topo{align-items:start}
 .plh{align-items:center}
 .plh .seg button{padding:5px 12px;min-height:34px;font-size:.78rem}
 .plnav{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
@@ -362,16 +361,26 @@ input[type=text].foco{margin-bottom:12px;background:var(--surface2);border-color
 .hc.on i{background:var(--c);color:var(--surface)}
 .hc:disabled{opacity:.45;cursor:default}
 .hm{font-size:.74rem;font-weight:600;color:var(--ink2);text-align:right;font-variant-numeric:tabular-nums}
-.mga{display:flex;align-items:center;gap:8px;width:100%;min-height:40px;margin-top:4px;text-align:left;font-size:.84rem;font-weight:700}
-.mga i{width:9px;height:9px;border-radius:50%;background:var(--c)}
-.mga span{flex:1}
-.mga small{font-size:.74rem;font-weight:600;color:var(--ink3);font-variant-numeric:tabular-nums}
-.mga em{font-style:normal;color:var(--ink3);width:14px;text-align:center}
-.mm{display:flex;align-items:center;gap:10px;padding:7px 0}
-.mm .mb{flex:1;display:flex;flex-direction:column;gap:5px}
-.mm .mt{text-align:left;font-size:.88rem;line-height:1.35;padding:3px 0}
-.mm.done .mt{color:var(--ink3);text-decoration:line-through}
-.mm .meter{height:6px}
-.mm small{font-size:.72rem;color:var(--ink3);font-variant-numeric:tabular-nums}
-.pm{display:flex;gap:5px}
-.pm button{width:36px;height:36px;border-radius:10px;background:var(--surface2);font-size:1.05rem}
+.ring .rt svg{transform:none}
+.pnm{text-align:center}
+.pnm b{display:block}
+.pnm small{font-size:.74rem;color:var(--ink3)}
+.mar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:14px}
+.mar button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 0 12px;border-radius:14px 14px 0 0}
+.mar button.on{background:color-mix(in srgb,var(--c) 11%,var(--surface))}
+.mar i,.mk i{color:var(--c);font-style:normal;display:block}
+.mar span{font-size:.68rem;font-weight:600;color:var(--ink2);white-space:nowrap}
+.mar button.on span{color:var(--ink)}
+.mar small{font-size:.68rem;color:var(--ink3);font-variant-numeric:tabular-nums}
+.mbox{background:color-mix(in srgb,var(--c) 11%,var(--surface));border-radius:14px;padding:14px}
+.mtt{font-family:var(--display);font-weight:600;font-size:1.1rem;margin-bottom:8px}
+.mm{display:flex;align-items:center;gap:12px;background:var(--surface);border-radius:12px;padding:9px 12px;margin-bottom:8px}
+.mk{border-radius:50%;flex-shrink:0}
+.mk .mais{font-size:1.35rem;line-height:1}
+.mk.ok .ring{background:var(--c);border-radius:50%}
+.mk.ok i{color:var(--surface)}
+.mm .mt{flex:1;text-align:left;font-size:.92rem;font-weight:500;line-height:1.35;min-height:44px;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.mm small{font-size:.78rem;font-weight:400;color:var(--ink2);font-variant-numeric:tabular-nums}
+.mm.done .mt span{color:var(--ink3);text-decoration:line-through}
+.mbox .edt{background:var(--surface)}
+@media (min-width:700px){.mar span{font-size:.78rem}}
