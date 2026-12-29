@@ -1412,7 +1412,13 @@ function render(){
 Sync.pullAll();
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&key(new Date())!==TODAY){location.reload();return;}if(document.visibilityState==='visible'&&Date.now()-Sync.ultimoPull>30000)Sync.pullAll();});
 window.addEventListener('online',()=>Sync.flush());
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator){
+  // quando chega uma versão nova do app, recarrega sozinho (menos se ela estiver digitando)
+  let tinha=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!tinha){tinha=true;return;}
+    const vai=()=>{if(/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||''))setTimeout(vai,3000);else location.reload();};setTimeout(vai,1200);});
+  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update().catch(()=>{});})).catch(()=>{});
+}
 window.addEventListener('hashchange',()=>abre(location.hash.slice(1)));
 }
 </script>
